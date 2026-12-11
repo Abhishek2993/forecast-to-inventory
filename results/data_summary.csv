@@ -1,0 +1,27 @@
+metric,value
+store,CA_1
+department,FOODS_3
+items,823
+first date,2011-01-29
+last date,2016-05-22
+days,1941
+item-days (after first price),1280182
+test window,2016-04-25 to 2016-05-22
+test-period units,65999
+items with zero sales in all 28 test days,21
+"zero-sales share, all history",0.414
+"zero-sales share, last 365 days",0.445
+median item mean units/day (last 365d),1.24
+90th pct item mean units/day (last 365d),5.21
+"median item price ($, last 365d)",2.58
+items with a price change (last 365d),263
+event days (all history),158
+SNAP days (all history),640
+SNAP days in test window,10
+events in test window,"Pesach End, OrthodoxEaster, Cinco De Mayo, Mother's day"
+fast movers (>=2 units/day),261
+fast movers with a >=7-day zero-sales run (likely stockout),156
+demand class: intermittent,490
+demand class: smooth,165
+demand class: lumpy,144
+demand class: erratic,24
