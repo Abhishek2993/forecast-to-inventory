@@ -67,8 +67,13 @@ class InventoryParams:
     margin_rate: float = 0.30            # lost margin per unit of lost sales
     fixed_order_cost: float = 5.0        # $ per order placed (assumption)
     service_levels: tuple[float, ...] = field(
-        default=(0.50, 0.60, 0.70, 0.80, 0.85, 0.90, 0.95, 0.975, 0.99)
+        default=(0.50, 0.60, 0.70, 0.80, 0.85, 0.90, 0.95, 0.975, 0.99, 0.995, 0.999)
     )
 
 
 INVENTORY = InventoryParams()
+
+# Naive policy sweep: reorder when stock position <= multiplier x last week's sales.
+NAIVE_TRIGGER_MULTIPLIERS = (0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0)
+NAIVE_DEFAULT_MULTIPLIER = 1.0            # the policy as specified
+REPORT_SERVICE_LEVELS = (0.90, 0.95, 0.99)  # highlighted on charts / tables
