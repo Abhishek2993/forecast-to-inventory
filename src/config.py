@@ -29,7 +29,34 @@ LAST_DAY = 1941
 TEST_START = LAST_DAY - HORIZON + 1          # 1914
 VALID_START = TEST_START - HORIZON           # 1886
 
+# Forecast origins = last day of observed data at forecast time.
+TUNE_ORIGIN = VALID_START - HORIZON - 1      # 1857: early stopping on d_1858..1885
+VALID_ORIGIN = VALID_START - 1               # 1885: out-of-sample forecasts for d_1886..1913
+TEST_ORIGIN = TEST_START - 1                 # 1913: final forecasts for d_1914..1941
+
+TRAIN_HISTORY_DAYS = 3 * 365  # training rows: the 3 years before each origin
 MA_WINDOW = 28  # moving-average baseline window (days)
+QUANTILES = (0.5, 0.9)
+
+LGB_PARAMS = {
+    "objective": "tweedie",
+    "tweedie_variance_power": 1.1,
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_data_in_leaf": 100,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 0.1,
+    "max_bin": 255,
+    "num_threads": 4,
+    "deterministic": True,
+    "force_row_wise": True,
+    "verbosity": -1,
+    "seed": SEED,
+}
+MAX_ROUNDS = 2000
+EARLY_STOPPING = 100
 
 
 @dataclass(frozen=True)
