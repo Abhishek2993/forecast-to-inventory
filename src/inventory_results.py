@@ -215,5 +215,7 @@ def sensitivity(inp, scenarios: dict) -> pd.DataFrame:
             row[f"lgbm_stockout_days_pct_{tag}"] = None if r is None else r["stockout_days_change_pct"]
         for pol in ("naive", "ss_seasonal_naive", "ss_moving_avg", "ss_lgbm"):
             row[f"min_total_cost_{pol}"] = mtc[pol]
+        row["lgbm_total_cost_saving_vs_naive_pct"] = 100 * (1 - mtc["ss_lgbm"] / mtc["naive"])
+        row["cheapest_policy"] = mtc.idxmin()
         rows.append(row)
     return pd.DataFrame(rows)

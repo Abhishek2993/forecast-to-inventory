@@ -1,7 +1,9 @@
-numpy>=2.0
-pandas>=2.2
-pyarrow>=15.0
-lightgbm>=4.3
-matplotlib>=3.8
-jupyter
+# Tested with Python 3.13 and the versions in brackets.
+numpy>=2.0          # [2.5.3]
+pandas>=2.2         # [3.0.5]
+pyarrow>=15.0       # [26.0.1]  parquet cache
+lightgbm>=4.3       # [4.7.0]
+matplotlib>=3.8     # [3.11.2]
+pytest>=8.0         # [9.1.1]
+jupyter             # walkthrough notebook
 nbconvert
