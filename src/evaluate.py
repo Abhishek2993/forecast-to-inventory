@@ -96,7 +96,7 @@ def plot_examples(fc: pd.DataFrame, history: pd.DataFrame, items: list[str], pat
         t = test[test["id"] == item]
         ax.axvspan(t["date"].min(), t["date"].max(), color=SHADE, zorder=0)
         ax.fill_between(t["date"], 0, t["lgbm_p90"], step=None, color=SERIES[0], alpha=0.15,
-                        linewidth=0, label="LightGBM P90 band")
+                        linewidth=0, label="0 to LightGBM P90")
         ax.plot(h["date"], h["sales"], color=TEXT_2, linewidth=1.2, label="actual (history)")
         ax.plot(t["date"], t["sales"], color="#191919", linewidth=1.6, marker="o",
                 markersize=3, label="actual (test)")
